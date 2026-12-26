@@ -1,6 +1,8 @@
 import { useState, useEffect } from 'react';
+import { useLanguage } from '../i18n/useLanguage';
 
 const BotonSubir = () => {
+  const { t } = useLanguage();
   const [esVisible, setEsVisible] = useState(false);
 
   // Escuchar el evento de scroll
@@ -36,7 +38,7 @@ const BotonSubir = () => {
           ? 'opacity-100 translate-y-0' 
           : 'opacity-0 translate-y-10 pointer-events-none'
       }`}
-      aria-label="Volver arriba"
+      aria-label={t.botonSubir.ariaLabel}
     >
       <svg 
         xmlns="http://www.w3.org/2000/svg" 
